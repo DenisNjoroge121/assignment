@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Doctor Page{% endblock %}
+
+{% block content %}
+<h1>Welcome to the Trainer's Page</h1>
+
+<div class="card mt-4">
+    <div class="card-header">
+        Products List
+        <a href="{% url 'add_trainer'%}" class="btn btn-success btn-sm float-end">+ Add New Trainer</a>
+    </div>
+    <div class="card-body">
+        <table class="table table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Trainer Name</th>
+                    <th>Trainer Bio</th>
+                    <th>Experience year</th>
+                    <!-- <th>Gender</th>
+                    <th>Symptoms</th>
+                    <th>Diagnosis</th>
+                    <th>Prescription</th>
+                    <th>Visit Date</th> -->
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for trainer in trainer %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ trainer.name }}</td>
+                    <td>{{ trainer.bio }}</td>
+                    <td>{{ trainer.year }}</td>
+                    <!-- <td>{{ patient.gender }}</td>
+                    <td>{{ patient.symptoms }}</td>
+                    <td>{{ patient.diagnosis }}</td>
+                    <td>{{ patient.prescription }}</td>
+                    <td>{{ patient.date }}</td> -->
+                    <td>
+                        <a href="#" class="btn btn-sm btn-primary">Edit</a>
+                        <a href="{% url 'delete' trainer.id %}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete the trainer details?')">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

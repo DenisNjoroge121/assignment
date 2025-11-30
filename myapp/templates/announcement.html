@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Doctor Page{% endblock %}
+
+{% block content %}
+<h1>Welcome to the Announcement's Page</h1>
+
+<div class="card mt-4">
+    <div class="card-header">
+        Announcement List
+        <a href="{% url 'add_announcement'%}" class="btn btn-success btn-sm float-end">+ Add New Announcement</a>
+    </div>
+    <div class="card-body">
+        <table class="table table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Announcement title</th>
+                    <th>Message</th>
+                    <th>Date Posted</th>
+                    <!-- <th>Gender</th>
+                    <th>Symptoms</th>
+                    <th>Diagnosis</th>
+                    <th>Prescription</th>
+                    <th>Visit Date</th> -->
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for announcement in announcement %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ announcement.title }}</td>
+                    <td>{{ announcement.message }}</td>
+                    <td>{{ announcement.date }}</td>
+                    <!-- <td>{{ patient.gender }}</td>
+                    <td>{{ patient.symptoms }}</td>
+                    <td>{{ patient.diagnosis }}</td>
+                    <td>{{ patient.prescription }}</td>
+                    <td>{{ patient.date }}</td> -->
+                    <td>
+                        <a href="#" class="btn btn-sm btn-primary">Edit</a>
+                        <a href="{% url 'delete' announcement.id %}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete the announcement?')">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
